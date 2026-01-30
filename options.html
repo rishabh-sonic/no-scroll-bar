@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>No Scroll Bar – Options</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      padding: 20px;
+      max-width: 360px;
+      color: #222;
+      background: #fff;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .header .toggle-wrap {
+      margin: 0;
+      align-self: center;
+      line-height: 0;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .theme-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(0,0,0,0.03);
+    }
+    .theme-group button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      background: transparent;
+      color: #888;
+      cursor: pointer;
+    }
+    .theme-group button:last-child {
+      border-right: none;
+    }
+    .theme-group button:hover {
+      background: rgba(0,0,0,0.05);
+      color: #555;
+    }
+    .theme-group button.active {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+    }
+    .theme-group button svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .toggle-wrap {
+      flex-shrink: 0;
+    }
+    .toggle {
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .toggle.on {
+      background: #3b82f6;
+    }
+    .toggle.on::after {
+      transform: translateX(16px);
+    }
+    .toggle-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 16px;
+    }
+    input[type="checkbox"] {
+      margin-right: 8px;
+    }
+    select, textarea {
+      margin-top: 4px;
+      display: block;
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #222;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    .row {
+      margin-bottom: 16px;
+    }
+    .row .label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input[type="color"] {
+      width: 40px;
+      height: 28px;
+      padding: 2px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .color-default {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #222;
+      cursor: pointer;
+    }
+    .color-default:hover {
+      background: #f0f0f0;
+    }
+    [data-theme="light"] body { color: #222; background: #fff; }
+    [data-theme="light"] .toggle { background: #ccc; }
+    [data-theme="light"] .toggle.on { background: #3b82f6; }
+    [data-theme="light"] select,
+    [data-theme="light"] textarea,
+    [data-theme="light"] input[type="color"],
+    [data-theme="light"] .color-default {
+      border-color: #ccc;
+      background: #fff;
+      color: #222;
+    }
+    [data-theme="dark"] body { color: #e4e4e7; background: #18181b; }
+    [data-theme="dark"] .toggle { background: #3f3f46; }
+    [data-theme="dark"] .toggle.on { background: #3b82f6; }
+    [data-theme="dark"] select,
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] input[type="color"],
+    [data-theme="dark"] .color-default {
+      border-color: #3f3f46;
+      background: #27272a;
+      color: #e4e4e7;
+    }
+    [data-theme="light"] .theme-group { border-color: rgba(0,0,0,0.08); background: rgba(0,0,0,0.03); }
+    [data-theme="light"] .theme-group button { background: transparent; border-color: rgba(0,0,0,0.06); color: #888; }
+    [data-theme="light"] .theme-group button:hover { background: rgba(0,0,0,0.05); color: #555; }
+    [data-theme="light"] .theme-group button.active { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+    [data-theme="dark"] .theme-group { border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); }
+    [data-theme="dark"] .theme-group button { background: transparent; border-color: rgba(255,255,255,0.06); color: #71717a; }
+    [data-theme="dark"] .theme-group button:hover { background: rgba(255,255,255,0.06); color: #a1a1aa; }
+    [data-theme="dark"] .theme-group button.active { background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) body { color: #e4e4e7; background: #18181b; }
+      :root:not([data-theme]) .toggle { background: #3f3f46; }
+      :root:not([data-theme]) .toggle.on { background: #3b82f6; }
+      :root:not([data-theme]) select,
+      :root:not([data-theme]) textarea,
+      :root:not([data-theme]) input[type="color"],
+      :root:not([data-theme]) .color-default {
+        border-color: #3f3f46;
+        background: #27272a;
+        color: #e4e4e7;
+      }
+      :root:not([data-theme]) .theme-group { border-color: rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); }
+      :root:not([data-theme]) .theme-group button { background: transparent; border-color: rgba(255,255,255,0.06); color: #71717a; }
+      :root:not([data-theme]) .theme-group button:hover { background: rgba(255,255,255,0.06); color: #a1a1aa; }
+      :root:not([data-theme]) .theme-group button.active { background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h1>No Scroll Bar</h1>
+      <label class="toggle-wrap toggle" id="extensionEnabledToggle" title="Enable extension">
+        <input type="checkbox" class="toggle-input" id="extensionEnabled" checked>
+      </label>
+    </div>
+    <div class="theme-group" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" title="Light">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button type="button" data-theme="system" title="System">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button type="button" data-theme="dark" title="Dark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <label class="row">
+    <input type="checkbox" id="hideScrollbars" checked>
+    <span>Hide scrollbars on pages</span>
+  </label>
+
+  <div class="row">
+    <span class="label">Scroll percentage indicator</span>
+    <select id="percentagePosition">
+      <option value="off">Off</option>
+      <option value="bottom-right" selected>Bottom right</option>
+      <option value="bottom-left">Bottom left</option>
+      <option value="bottom-center">Bottom center</option>
+      <option value="top-right">Top right</option>
+      <option value="top-left">Top left</option>
+      <option value="top-center">Top center</option>
+      <option value="middle-left">Middle left</option>
+      <option value="middle-right">Middle right</option>
+    </select>
+  </div>
+
+  <label class="row">
+    <input type="checkbox" id="indicatorAlwaysVisible">
+    <span>Always show percentage (don’t fade out)</span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="showProgressBar">
+    <span>Show scroll progress bar</span>
+  </label>
+
+  <div class="row">
+    <span class="label">Progress bar position</span>
+    <select id="progressBarPosition">
+      <option value="top">Top</option>
+      <option value="bottom">Bottom</option>
+    </select>
+  </div>
+
+  <div class="row color-row">
+    <span class="label">Progress bar color</span>
+    <div class="color-wrap">
+      <input type="color" id="progressBarColor" value="#3b82f6">
+      <button type="button" class="color-default" id="progressBarColorDefault">Default</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="label">Excluded sites (one per line)</span>
+    <textarea id="excludedSites" rows="3" placeholder="e.g. google.com&#10;chrome://"></textarea>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

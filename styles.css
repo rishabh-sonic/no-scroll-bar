@@ -1,0 +1,84 @@
+/* Scrollbar hiding is injected by the extension only when "Hide scrollbars" is on. */
+
+/* Scroll progress indicator – position classes */
+#no-scroll-bar-indicator {
+  position: fixed;
+  z-index: 2147483647;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+#no-scroll-bar-indicator.visible {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  #no-scroll-bar-indicator:not(.theme-light):not(.theme-dark) {
+    color: #e4e4e7;
+    background: rgba(24, 24, 27, 0.9);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+}
+
+#no-scroll-bar-indicator.theme-light {
+  color: #333;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+#no-scroll-bar-indicator.theme-dark {
+  color: #e4e4e7;
+  background: rgba(24, 24, 27, 0.9);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#no-scroll-bar-indicator.position-bottom-right  { bottom: 12px; right: 12px; }
+#no-scroll-bar-indicator.position-bottom-left   { bottom: 12px; left: 12px; }
+#no-scroll-bar-indicator.position-bottom-center { bottom: 12px; left: 50%; transform: translateX(-50%); }
+#no-scroll-bar-indicator.position-top-right     { top: 12px; right: 12px; }
+#no-scroll-bar-indicator.position-top-left     { top: 12px; left: 12px; }
+#no-scroll-bar-indicator.position-top-center   { top: 12px; left: 50%; transform: translateX(-50%); }
+#no-scroll-bar-indicator.position-middle-left   { top: 50%; left: 12px; transform: translateY(-50%); }
+#no-scroll-bar-indicator.position-middle-right  { top: 50%; right: 12px; transform: translateY(-50%); }
+
+/* Scroll progress bar */
+#no-scroll-bar-progress-bar {
+  position: fixed;
+  left: 0;
+  z-index: 2147483647;
+  height: 3px;
+  width: 0%;
+  pointer-events: none;
+  transition: width 0.05s ease-out;
+}
+#no-scroll-bar-progress-bar.position-top {
+  top: 0;
+}
+#no-scroll-bar-progress-bar.position-bottom {
+  bottom: 0;
+}
+#no-scroll-bar-progress-bar {
+  background: #3b82f6;
+}
+@media (prefers-color-scheme: dark) {
+  #no-scroll-bar-progress-bar:not(.theme-light):not(.theme-dark) {
+    background: #60a5fa;
+  }
+}
+#no-scroll-bar-progress-bar.theme-light {
+  background: #3b82f6;
+}
+#no-scroll-bar-progress-bar.theme-dark {
+  background: #60a5fa;
+}
